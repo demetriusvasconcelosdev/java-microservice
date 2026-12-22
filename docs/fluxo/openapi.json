@@ -1,0 +1,111 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Descoberta e configuração de serviços",
+    "description": "Com Java 21 e Maven, execute `mvn spring-boot:run`. A aplicação reúne Eureka e Spring Cloud Config na porta 8080. No teste local, o servidor usou uma cópia Git local, com a verificação de compatibilidade do Spring Cloud desativada e o processamento de anotações desabilitado na compilação."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/eureka/apps": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar registro de serviços",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "<applications>\n  <versions__delta>1</versions__delta>\n  <apps__hashcode></apps__hashcode>\n</applications>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{application}/{profile}": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar configuração",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "profiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "label": {
+                      "nullable": true
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "propertySources": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  }
+                },
+                "example": {
+                  "name": "demo",
+                  "profiles": [
+                    "default"
+                  ],
+                  "label": null,
+                  "version": "bfff0c9c95d66a842953baf512a230da42ccf38b",
+                  "state": "",
+                  "propertySources": []
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "demo"
+          },
+          {
+            "name": "profile",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "default"
+          }
+        ]
+      }
+    }
+  }
+}
